@@ -1,0 +1,39 @@
+{
+  "realm": "learnable",
+  "enabled": true,
+  "displayName": "Learnable · The Aether Archipelago",
+  "loginTheme": "learnable",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "resetPasswordAllowed": false,
+  "bruteForceProtected": true,
+  "sslRequired": "external",
+  "clients": [
+    {
+      "clientId": "learnable-web",
+      "name": "Learnable",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "learnable-local-client-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:8000/api/v1/auth/callback"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": {"pkce.code.challenge.method": "S256"},
+      "defaultClientScopes": ["profile"]
+    }
+  ],
+  "users": [
+    {
+      "username": "learner",
+      "enabled": true,
+      "firstName": "Local",
+      "lastName": "Traveler",
+      "email": "learner@example.test",
+      "emailVerified": true,
+      "credentials": [{"type": "password", "value": "learnable-dev", "temporary": false}]
+    }
+  ]
+}

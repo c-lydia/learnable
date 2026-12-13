@@ -1,0 +1,35 @@
+:root { color-scheme: dark; }
+.login-pf body {
+  background: radial-gradient(ellipse at top right, #30304d, #182238 55%, #14151f);
+  color: #e2e6ff;
+  font-family: system-ui, sans-serif;
+}
+#kc-header-wrapper { color: #ffd78d; text-transform: none; letter-spacing: 1px; }
+.login-pf-page .card-pf {
+  background: #202236;
+  border: 1px solid #48516b;
+  border-top: 2px solid #ffd78d;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px #0005;
+}
+#kc-page-title { color: #efe6d3; font-family: Georgia, serif; }
+.login-pf a, .login-pf a:hover { color: #7dcfff; }
+.login-pf label, .login-pf .control-label { color: #e2e6ff; }
+.login-pf input, .login-pf .pf-c-form-control {
+  background: #14151f;
+  color: #e2e6ff;
+  border: 1px solid #48516b;
+  border-radius: 10px;
+  min-height: 44px;
+}
+.login-pf input:focus { outline: 2px solid #7dcfff; outline-offset: 2px; }
+#kc-login, #kc-form-buttons input[type=submit] {
+  background: #efe6d3;
+  color: #182238;
+  border: 0;
+  border-radius: 14px;
+  min-height: 48px;
+  text-shadow: none;
+}
+#kc-info-wrapper { background: #202236; color: #abb5d6; border-radius: 0 0 24px 24px; }
+.login-pf .alert-error { background: #3b2330; color: #ffb4ab; }

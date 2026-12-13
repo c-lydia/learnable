@@ -1,0 +1,164 @@
+<div id="learnable-concept" aria-label="Learnable learner app concept">
+  <style>
+    #learnable-concept { --la-bg:light-dark(#f7f7f2,#171c19); --la-panel:light-dark(#ffffff,#202722); --la-text:light-dark(#20372c,#e8eee7); --la-muted:light-dark(#67736b,#a6b3aa); --la-line:light-dark(#e1e6dd,#37433b); --la-soft:light-dark(#edf1e7,#2b382e); --la-brand:light-dark(#285840,#b6d7a5); --la-onbrand:light-dark(#ffffff,#183422); --la-radius:18px; color:var(--la-text); font:14px/1.55 system-ui,sans-serif; width:100%; }
+    #learnable-concept * { box-sizing:border-box; }
+    #learnable-concept [hidden] { display:none!important; }
+    #learnable-concept button { font:inherit; cursor:var(--cursor-interaction,pointer); }
+    #learnable-concept button:focus-visible { outline:3px solid var(--la-brand); outline-offset:4px; }
+    #learnable-concept .la-shell { background:var(--la-bg); border:1px solid var(--la-line); border-radius:22px; overflow:clip; }
+    #learnable-concept .la-top { display:flex; align-items:center; gap:30px; padding:21px 28px; padding-right:100px; border-bottom:1px solid var(--la-line); background:var(--la-panel); flex-wrap:wrap; }
+    #learnable-concept .la-logo { display:flex; gap:9px; align-items:center; font-size:21px; font-weight:650; letter-spacing:-.8px; }
+    #learnable-concept .la-mark { display:grid; place-items:center; width:30px; height:32px; border-radius:9px; background:var(--la-brand); color:var(--la-onbrand); }
+    #learnable-concept .la-nav { display:flex; gap:8px; }
+    #learnable-concept .la-nav button { padding:7px 13px; border:0; border-radius:8px; background:transparent; color:var(--la-muted); }
+    #learnable-concept .la-nav button[aria-current="page"] { background:var(--la-soft); color:var(--la-text); font-weight:600; }
+    #learnable-concept .la-avatar { margin-left:auto; width:32px; height:32px; display:grid; place-items:center; background:var(--la-soft); border-radius:50%; font-size:12px; }
+    #learnable-concept .la-main { padding:32px; min-height:610px; }
+    #learnable-concept h1,#learnable-concept h2,#learnable-concept h3,#learnable-concept p { margin:0; }
+    #learnable-concept h1 { font-size:32px; font-weight:550; line-height:1.2; letter-spacing:-1.2px; }
+    #learnable-concept h2 { font-size:22px; line-height:1.25; font-weight:550; letter-spacing:-.5px; }
+    #learnable-concept h3 { font-size:15px; font-weight:600; }
+    #learnable-concept .la-muted { color:var(--la-muted); }
+    #learnable-concept .la-eyebrow { font-size:11px; font-weight:650; letter-spacing:1.7px; text-transform:uppercase; margin-bottom:12px; color:var(--la-muted); }
+    #learnable-concept .la-intro { display:flex; justify-content:space-between; gap:18px; align-items:end; margin-bottom:27px; flex-wrap:wrap; }
+    #learnable-concept .la-intro p { margin-top:8px; }
+    #learnable-concept .la-tag { display:inline-flex; align-items:center; gap:5px; padding:5px 9px; border-radius:6px; font-size:11px; background:var(--la-soft); color:var(--la-text); }
+    #learnable-concept .la-card { background:var(--la-panel); border:1px solid var(--la-line); border-radius:var(--la-radius); overflow:clip; }
+    #learnable-concept .la-course { display:grid; grid-template-columns:1.2fr 1fr; }
+    #learnable-concept .la-course-copy { padding:28px; display:flex; flex-direction:column; align-items:start; gap:18px; }
+    #learnable-concept .la-course-copy h2 { font-size:29px; max-width:360px; }
+    #learnable-concept .la-course-copy p { max-width:390px; }
+    #learnable-concept .la-meta { display:flex; gap:18px; color:var(--la-muted); font-size:12px; flex-wrap:wrap; }
+    #learnable-concept .la-meta span { display:flex; align-items:center; gap:6px; }
+    #learnable-concept .la-button { border:1px solid var(--la-line); color:var(--la-text); background:var(--la-panel); display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:11px 16px; border-radius:10px; font-weight:550; }
+    #learnable-concept .la-button:hover { filter:brightness(.96); }
+    #learnable-concept .la-primary { color:var(--la-onbrand); background:var(--la-brand); border-color:transparent; }
+    #learnable-concept .la-art { background:var(--la-soft); padding:25px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:290px; position:relative; }
+    #learnable-concept .la-art-title { align-self:start; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; }
+    #learnable-concept .la-motor { width:144px; height:144px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--la-muted); margin:24px 0; position:relative; }
+    #learnable-concept .la-motor::before { content:""; position:absolute; width:113px; height:113px; border:12px solid var(--la-brand); border-radius:50%; opacity:.24; }
+    #learnable-concept .la-motor::after { content:""; position:absolute; width:28px; height:28px; border:5px solid var(--la-brand); border-radius:50%; }
+    #learnable-concept .la-flow { display:flex; gap:9px; align-items:center; flex-wrap:wrap; justify-content:center; font-size:11px; font-family:ui-monospace,monospace; }
+    #learnable-concept .la-flow span { background:var(--la-panel); border:1px solid var(--la-line); padding:6px 9px; border-radius:5px; }
+    #learnable-concept .la-bottom { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:32px; }
+    #learnable-concept .la-bottom article { border-top:1px solid var(--la-line); padding-top:17px; }
+    #learnable-concept .la-bottom h3 { margin:8px 0 5px; }
+    #learnable-concept .la-bottom p { font-size:12px; color:var(--la-muted); }
+    #learnable-concept .la-number { font:12px ui-monospace,monospace; color:var(--la-muted); }
+    #learnable-concept .la-back { background:none; border:0; color:var(--la-muted); display:flex; gap:7px; align-items:center; padding:0; margin-bottom:24px; }
+    #learnable-concept .la-detail { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr); gap:30px; }
+    #learnable-concept .la-detail h1 { margin:13px 0; max-width:470px; }
+    #learnable-concept .la-detail .la-meta { margin:20px 0 28px; }
+    #learnable-concept .la-section-label { margin-bottom:13px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    #learnable-concept .la-lessons { display:grid; }
+    #learnable-concept .la-lesson-row { display:flex; gap:14px; align-items:center; padding:17px 0; border-top:1px solid var(--la-line); }
+    #learnable-concept .la-lesson-row small { color:var(--la-muted); display:block; font-size:12px; }
+    #learnable-concept .la-lesson-row .la-time { margin-left:auto; white-space:nowrap; font-size:12px; color:var(--la-muted); }
+    #learnable-concept .la-side { padding:23px; align-self:start; }
+    #learnable-concept .la-side h3 { margin:14px 0 8px; }
+    #learnable-concept .la-side p { font-size:13px; margin-bottom:17px; color:var(--la-muted); }
+    #learnable-concept .la-side .la-button { width:100%; }
+    #learnable-concept .la-side ul { padding-left:18px; font-size:13px; margin:0 0 24px; }
+    #learnable-concept .la-side li { margin:7px 0; }
+    #learnable-concept .la-reader { display:grid; grid-template-columns:210px minmax(0,1fr); gap:32px; }
+    #learnable-concept .la-outline { border-right:1px solid var(--la-line); padding-right:22px; }
+    #learnable-concept .la-outline h3 { margin-bottom:18px; }
+    #learnable-concept .la-outline-item { padding:11px 12px; margin-bottom:6px; font-size:12px; border-radius:8px; color:var(--la-muted); }
+    #learnable-concept .la-outline-item.la-active { background:var(--la-soft); color:var(--la-text); }
+    #learnable-concept .la-reading h1 { margin:8px 0 19px; }
+    #learnable-concept .la-reading p { margin:12px 0 22px; }
+    #learnable-concept .la-reading h2 { font-size:19px; margin-top:24px; }
+    #learnable-concept .la-diagram { padding:25px 15px; background:var(--la-soft); border-radius:12px; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+    #learnable-concept .la-block { background:var(--la-panel); border:1px solid var(--la-line); padding:13px; border-radius:9px; text-align:center; font-size:12px; }
+    #learnable-concept .la-block small { display:block; color:var(--la-muted); font-size:11px; }
+    #learnable-concept .la-callout { border-left:3px solid var(--la-brand); padding:4px 0 4px 17px; margin:21px 0; }
+    #learnable-concept .la-callout p { margin:4px 0; font-size:13px; color:var(--la-muted); }
+    #learnable-concept .la-footer { border-top:1px solid var(--la-line); margin-top:28px; padding-top:20px; display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; align-items:center; }
+    #learnable-concept .la-workspace { display:grid; grid-template-columns:160px minmax(0,1fr); }
+    #learnable-concept .la-files { padding:20px; border-right:1px solid var(--la-line); font-size:12px; }
+    #learnable-concept .la-files p { margin-top:14px; }
+    #learnable-concept .la-code-title { padding:12px 20px; border-bottom:1px solid var(--la-line); font:12px ui-monospace,monospace; }
+    #learnable-concept pre { padding:22px; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.9 ui-monospace,monospace; color:var(--la-text); }
+    #learnable-concept .la-project-note { margin-top:20px; color:var(--la-muted); font-size:12px; }
+    #learnable-concept svg { width:17px; height:17px; flex-shrink:0; }
+    @media(max-width:700px) { #learnable-concept .la-top{padding:17px 20px;gap:16px;padding-right:90px} #learnable-concept .la-avatar{display:none} #learnable-concept .la-main{padding:23px;min-height:0} #learnable-concept .la-course{grid-template-columns:1fr} #learnable-concept .la-art{min-height:210px;order:-1} #learnable-concept .la-motor{width:100px;height:100px;margin:12px 0} #learnable-concept .la-motor::before{width:77px;height:77px;border-width:9px} #learnable-concept .la-detail{grid-template-columns:1fr} #learnable-concept .la-reader{grid-template-columns:1fr} #learnable-concept .la-outline{display:none} #learnable-concept .la-bottom{grid-template-columns:1fr;gap:17px} #learnable-concept h1{font-size:28px} #learnable-concept .la-workspace{grid-template-columns:1fr} #learnable-concept .la-files{border-right:0;border-bottom:1px solid var(--la-line)} }
+    @media(pointer:coarse) { #learnable-concept button { min-height:44px; } }
+  </style>
+  <div class="la-shell">
+    <header class="la-top">
+      <div class="la-logo"><span class="la-mark"><i data-lucide="layers" aria-hidden="true"></i></span>learnable<span class="la-muted">.</span></div>
+      <nav class="la-nav" aria-label="Main navigation"><button data-go="learning" aria-current="page">Learning</button><button data-go="projects">Projects</button></nav>
+      <span class="la-avatar" aria-label="Learner profile">LY</span>
+    </header>
+    <main class="la-main">
+      <section data-screen="learning" aria-label="Learning">
+        <div class="la-intro"><div><div class="la-eyebrow">Your engineering journey</div><h1>Learn it. Build it. Make it work.</h1><p class="la-muted">Turn a little curiosity into something you can control.</p></div></div>
+        <div class="la-section-label"><h3>Start your first course</h3><span class="la-muted" style="font-size:12px">One course. A working controller.</span></div>
+        <article class="la-card la-course">
+          <div class="la-course-copy"><span class="la-tag">CONTROL ENGINEERING · BEGINNER</span><h2>Make a motor<br>follow your lead.</h2><p class="la-muted">Learn feedback control, write your first C++ controller, and put it to work in a motor simulation.</p><div class="la-meta"><span><i data-lucide="book-open" aria-hidden="true"></i>3 lessons</span><span><i data-lucide="flask-conical" aria-hidden="true"></i>1 hands-on lab</span><span>C++</span></div><button class="la-button la-primary" data-go="course">Explore course <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
+          <div class="la-art" role="img" aria-label="DC motor control: a target speed feeds a controller, which drives the motor"><div class="la-art-title">The DC motor lab / 001</div><div class="la-motor"></div><div class="la-flow"><span>target</span>→<span>controller</span>→<span>motor</span></div></div>
+        </article>
+        <div class="la-bottom"><article><span class="la-number">01 / UNDERSTAND</span><h3>Find the idea behind the code</h3><p>Short lessons connect engineering concepts to the thing you’re building.</p></article><article><span class="la-number">02 / EXPERIMENT</span><h3>See your decisions in motion</h3><p>Change your controller and inspect how the simulated motor responds.</p></article><article><span class="la-number">03 / IMPROVE</span><h3>Build on useful feedback</h3><p>Submit your work, understand the result, and refine your approach.</p></article></div>
+      </section>
+      <section data-screen="course" aria-label="Course overview" hidden>
+        <button class="la-back" data-go="learning"><i data-lucide="arrow-left" aria-hidden="true"></i>All learning</button>
+        <div class="la-detail"><div><span class="la-tag">BEGINNER · C++</span><h1>Your first<br>motor controller</h1><p class="la-muted">Make a simulated DC motor reach a target speed—and learn how feedback keeps it there.</p><div class="la-meta"><span>3 lessons</span><span>1 practical lab</span><span>Learn at your pace</span></div><div class="la-section-label"><h3>Your path through the course</h3></div><div class="la-lessons"><div class="la-lesson-row"><span class="la-number">01</span><div><h3>Meet your motor</h3><small>Speed, input, and a simple feedback loop</small></div><span class="la-time">Read</span></div><div class="la-lesson-row"><span class="la-number">02</span><div><h3>Turn error into action</h3><small>Write a proportional controller in C++</small></div><span class="la-time">Code</span></div><div class="la-lesson-row"><span class="la-number">03</span><div><h3>Tune, test, repeat</h3><small>Read the response and improve your design</small></div><span class="la-time">Learn</span></div><div class="la-lesson-row"><i data-lucide="flask-conical" aria-hidden="true"></i><div><h3>The motor-control lab</h3><small>Run your controller and submit for feedback</small></div></div></div></div><aside class="la-card la-side"><span class="la-tag">YOUR FIRST BUILD</span><h3>A controller you understand</h3><p>Begin with a small starter project and build up one idea at a time.</p><ul><li>Understand target and measured speed</li><li>Write a bounded control signal</li><li>Interpret the motor’s response</li></ul><button class="la-button la-primary" data-action="start-course">Start learning <i data-lucide="arrow-right" aria-hidden="true"></i></button><h3>Before you begin</h3><p>Basic variables and functions in C++ will help. Use a desktop browser for the full coding experience.</p></aside></div>
+      </section>
+      <section data-screen="lesson" aria-label="Lesson reader" hidden>
+        <button class="la-back" data-go="course"><i data-lucide="arrow-left" aria-hidden="true"></i>Your first motor controller</button>
+        <div class="la-reader"><aside class="la-outline"><div class="la-eyebrow">Course contents</div><h3>Your first motor controller</h3><div class="la-outline-item la-active">01 &nbsp; Meet your motor</div><div class="la-outline-item">02 &nbsp; Turn error into action</div><div class="la-outline-item">03 &nbsp; Tune, test, repeat</div><div class="la-outline-item">Lab &nbsp; Motor control</div></aside><article class="la-reading"><div class="la-eyebrow">Lesson 01 / 03 · The fundamentals</div><h1>Meet your motor.</h1><p class="la-muted">A motor turns an input into motion. Your controller’s job is to make that motion match a goal.</p><h2>Start with the difference</h2><p>Imagine you want a motor to reach a particular speed. Measure its current speed, compare it with your target, and use the difference—the <strong>error</strong>—to decide what to do next.</p><div class="la-diagram" aria-label="Feedback loop: target speed is compared with measured speed, then the controller drives the motor"><div class="la-block">Target − measured<small>speed error</small></div><span aria-hidden="true">→</span><div class="la-block">Controller<small>chooses an input</small></div><span aria-hidden="true">→</span><div class="la-block">Motor<small>new measured speed</small></div></div><div class="la-callout"><h3>Measure. Compare. Adjust.</h3><p>Repeat this loop as the motor runs. Feedback lets your controller respond when the motor’s speed changes.</p></div><h2>Give the idea a home</h2><p>Your starter project contains a C++ control function. Next, you’ll turn the speed error into a control signal.</p><div class="la-footer"><span class="la-muted" style="font-size:12px"><i data-lucide="lock-keyhole" aria-hidden="true"></i> Your project starts private</span><button class="la-button la-primary" data-action="create-project">Start project <i data-lucide="arrow-right" aria-hidden="true"></i></button></div></article></div>
+      </section>
+      <section data-screen="projects" aria-label="Projects" hidden>
+        <div class="la-intro"><div><div class="la-eyebrow">Your engineering notebook</div><h1>Projects</h1><p class="la-muted">A place for your ideas, experiments, and iterations.</p></div><span class="la-tag"><i data-lucide="lock-keyhole" aria-hidden="true"></i>Private by default</span></div>
+        <div data-project-empty class="la-card la-side"><i data-lucide="folder-plus" aria-hidden="true"></i><h3>Your first project starts with a lesson.</h3><p>Get to know the motor, then create a project from the course’s starter code.</p><button class="la-button la-primary" data-go="course">Explore the motor course</button></div>
+        <div data-project-created hidden><div class="la-section-label"><h2>My motor controller</h2><span class="la-tag">Starter project</span></div><div class="la-card la-workspace"><aside class="la-files"><span class="la-eyebrow">Files</span><p>controller.cpp</p></aside><div><div class="la-code-title">controller.cpp · Starter preview</div><pre><code>// Return a normalized motor input (0 to 1).
+double control(double target, double measured) {
+    // TODO: use the speed error to choose an input.
+    return 0.0;
+}</code></pre></div></div><div class="la-footer"><span class="la-muted">Your next step: turn error into action.</span><button class="la-button" data-go="lesson">Back to lesson <i data-lucide="arrow-right" aria-hidden="true"></i></button></div><p class="la-project-note">Design preview · Project creation and code execution are simulated.</p></div>
+      </section>
+      <div class="la-status" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('learnable-concept');
+      const screens = ['learning','course','lesson','projects'];
+      let screen = 'learning';
+      let created = false;
+      const style = { corners:18, spacing:'Comfortable' };
+      function render() {
+        root.querySelectorAll('[data-screen]').forEach(el => {el.hidden = el.dataset.screen !== screen;});
+        root.querySelectorAll('.la-nav button').forEach(el => {if(el.dataset.go === (screen === 'projects' ? 'projects':'learning')) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');});
+        root.querySelector('[data-project-empty]').hidden = created;
+        root.querySelector('[data-project-created]').hidden = !created;
+        root.style.setProperty('--la-radius', style.corners+'px');
+        root.querySelectorAll('.la-course-copy,.la-side').forEach(el => {el.style.padding = style.spacing === 'Compact' ? '20px' : '28px';});
+      }
+      function applyState(value) {
+        const saved = value?.modelContent;
+        if(saved && screens.includes(saved.screen)) screen=saved.screen;
+        if(saved && typeof saved.projectCreated === 'boolean') created=saved.projectCreated;
+        render();
+      }
+      function save() {if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{screen,projectCreated:created},privateContent:null}).catch(()=>{});}
+      root.addEventListener('click', event => {
+        const target = event.target.closest('button');
+        if(!target) return;
+        if(target.dataset.go) screen=target.dataset.go;
+        else if(target.dataset.action === 'start-course') screen='lesson';
+        else if(target.dataset.action === 'create-project') {created=true;screen='projects';}
+        else return;
+        render(); save();
+        root.querySelector('.la-status').textContent = screen === 'projects' && created ? 'Starter project preview opened.' : 'Opened '+screen+'.';
+      });
+      applyState(window.openai?.widgetState);
+      window.addEventListener('openai:set_globals',event=>{if(event.detail?.globals?.widgetState) applyState(event.detail.globals.widgetState);});
+      if(globalThis.Tweak) {
+        const tweak = new Tweak({container:root,onChange:render});
+        tweak.addSlider(style,'corners',{label:'Card corners',min:0,max:28,step:2,unit:'px'});
+        tweak.addSelect(style,'spacing',{label:'Content spacing',options:['Comfortable','Compact']});
+      }
+    })();
+  </script>
+</div>
